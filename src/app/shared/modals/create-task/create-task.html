@@ -1,0 +1,157 @@
+<dialog #dialog (close)="closed.emit()" (click)="onBackdropClick($event)" aria-labelledby="task-modal-title"
+    class="m-auto w-full max-w-lg overflow-hidden rounded-xl border-0 bg-white p-0 text-gray-900 shadow-xl backdrop:bg-gray-900/50 backdrop:backdrop-blur-sm dark:bg-gray-900 dark:text-gray-100">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="flex max-h-[90vh] flex-col">
+        <!-- Cabecera -->
+        <header
+            class="flex shrink-0 items-start justify-between gap-4 border-b border-gray-200 px-6 py-4 dark:border-gray-800">
+            <div>
+                <h2 id="task-modal-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                    {{ isEdit() ? 'Editar tarea' : 'Nueva tarea' }}
+                </h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                    {{ isEdit() ? 'Modifica los datos y guarda los cambios.' : 'Rellena los datos de la nueva tarea.' }}
+                </p>
+            </div>
+
+            <button type="button" (click)="dismiss()" aria-label="Cerrar"
+                class="rounded-full p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200">
+                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Cuerpo -->
+        <div class="space-y-5 overflow-y-auto px-6 py-5">
+            <!-- Nombre -->
+            <div>
+                <label for="task-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Nombre
+                </label>
+                <input id="task-name" type="text" formControlName="name" autofocus
+                    placeholder="Ej. Pagar el seguro del coche" [class]="fieldClass('name')"
+                    [attr.aria-invalid]="invalid('name')" />
+                @if (invalid('name')) {
+                <p class="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                    @if (form.controls.name.hasError('required')) {
+                    El nombre es obligatorio.
+                    } @else {
+                    Máximo 120 caracteres.
+                    }
+                </p>
+                }
+            </div>
+
+            <!-- Descripción -->
+            <div>
+                <label for="task-desc" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Descripción <span class="font-normal text-gray-400">(opcional)</span>
+                </label>
+                <textarea id="task-desc" rows="3" formControlName="desc" placeholder="Añade detalles si los necesitas"
+                    class="w-full resize-none rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"></textarea>
+            </div>
+
+            <!-- Estado -->
+            <fieldset>
+                <legend class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-300">Estado</legend>
+                <div class="flex flex-wrap gap-2">
+                    @for (opt of statusOptions; track opt.value) {
+                    <label class="cursor-pointer">
+                        <input type="radio" formControlName="status" [value]="opt.value" class="peer sr-only" />
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-gray-300 px-3 py-1.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500/40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:peer-checked:bg-indigo-400/10 dark:peer-checked:text-indigo-300">
+                            <span class="h-2 w-2 rounded-full" [class]="opt.dot"></span>
+                            {{ opt.label }}
+                        </span>
+                    </label>
+                    }
+                </div>
+            </fieldset>
+
+            <!-- Prioridad -->
+            <fieldset>
+                <legend class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-300">Prioridad</legend>
+                <div class="flex flex-wrap gap-2">
+                    @for (opt of priorityOptions; track opt.value) {
+                    <label class="cursor-pointer">
+                        <input type="radio" formControlName="priority" [value]="opt.value" class="peer sr-only" />
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-gray-300 px-3 py-1.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500/40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:peer-checked:bg-indigo-400/10 dark:peer-checked:text-indigo-300">
+                            <span class="h-2 w-2 rounded-full" [class]="opt.dot"></span>
+                            {{ opt.label }}
+                        </span>
+                    </label>
+                    }
+                </div>
+            </fieldset>
+
+            <!-- Creador -->
+            <fieldset>
+                <legend class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-300">Creador</legend>
+                <div class="flex flex-wrap gap-2">
+                    @for (opt of nameOptions; track opt) {
+                    <label class="cursor-pointer">
+                        <input type="radio" formControlName="created_by" [value]="opt.value" class="peer sr-only" />
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-gray-300 px-3 py-1.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500/40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:peer-checked:bg-indigo-400/10 dark:peer-checked:text-indigo-300">
+                            <span class="h-2 w-2 rounded-full" [class]="opt.dot"></span>
+                            {{ opt.value }}
+                        </span>
+                    </label>
+                    }
+                </div>
+            </fieldset>
+
+            <!-- Fechas -->
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="task-start" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Fecha de inicio
+                    </label>
+                    <input id="task-start" type="date" formControlName="start_date"
+                        [class]="fieldClass('start_date')" />
+                </div>
+
+                <div>
+                    <label for="task-end" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Fecha de fin
+                    </label>
+                    <input id="task-end" type="date" formControlName="end_date" [class]="fieldClass('end_date')" />
+                </div>
+
+                @if (showRangeError()) {
+                <p class="text-xs text-red-600 sm:col-span-2 dark:text-red-400">
+                    La fecha de fin no puede ser anterior a la de inicio.
+                </p>
+                }
+            </div>
+
+            <!-- Importante -->
+            <label
+                class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 px-3 py-2.5 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800/50">
+                <input type="checkbox" formControlName="is_important"
+                    class="h-4 w-4 cursor-pointer rounded border-gray-300 accent-amber-500" />
+                <span>
+                    <span class="block text-sm font-medium text-gray-900 dark:text-gray-100">Marcar como
+                        importante</span>
+                    <span class="block text-xs text-gray-500 dark:text-gray-400">Aparecerá destacada con una
+                        estrella.</span>
+                </span>
+            </label>
+        </div>
+
+        <!-- Pie -->
+        <footer
+            class="flex shrink-0 items-center justify-end gap-3 border-t border-gray-200 bg-gray-50 px-6 py-4 dark:border-gray-800 dark:bg-gray-800/60">
+            <button type="button" (click)="dismiss()"
+                class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:border-gray-700 dark:bg-transparent dark:text-gray-300 dark:hover:bg-gray-800">
+                Cancelar
+            </button>
+            <button type="submit"
+                class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                {{ isEdit() ? 'Guardar cambios' : 'Crear tarea' }}
+            </button>
+        </footer>
+    </form>
+</dialog>
