@@ -84,7 +84,7 @@ export class TaskTableComponent {
   );
 
   // ---- Estilos por estado / prioridad (clases completas para que Tailwind las detecte) ----
-  readonly statusConfig: Record<Status, BadgeConfig> = {
+  readonly statusConfig: Record<Status | any, BadgeConfig> = {
     [Status.PENDING]: {
       label: 'Pendiente',
       badge: 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/20',
@@ -102,7 +102,7 @@ export class TaskTableComponent {
     },
   };
 
-  readonly priorityConfig: Record<Priority, BadgeConfig> = {
+  readonly priorityConfig: Record<Priority | any, BadgeConfig> = {
     [Priority.LOW]: {
       label: 'Baja',
       badge: 'bg-gray-50 text-gray-600 ring-gray-500/20 dark:bg-gray-400/10 dark:text-gray-300 dark:ring-gray-400/20',
