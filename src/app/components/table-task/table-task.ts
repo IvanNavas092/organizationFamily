@@ -38,7 +38,6 @@ export class TaskTableComponent {
   readonly pageSize = signal(8);
   readonly page = signal(0);
 
-  readonly completedCount = computed(() => this.tasks().filter((t) => t.is_completed).length);
 
   readonly filtered = computed(() => {
     const q = this.search().trim().toLowerCase();
@@ -140,7 +139,7 @@ export class TaskTableComponent {
 
   /** Fecha de fin superada y tarea sin completar. Los timestamps se asumen en milisegundos. */
   isOverdue(task: Task): boolean {
-    return !task.is_completed && !!task.end_date && task.end_date < Date.now();
+    return !task.completed_at && !!task.end_date && task.end_date < Date.now();
   }
 
   leftBar(task: Task): string {
@@ -166,6 +165,11 @@ export class TaskTableComponent {
   // Eliminar tarea
   removeTask(task: Task): void {
     this.remove.emit(task);
+  }
+
+  // Marcar tarea como completada
+  markAsCompleted(task: Task): void {
+    this.toggleCompleted.emit(task);
   }
 
   onSearch(event: Event): void {

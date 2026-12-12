@@ -22,7 +22,7 @@ import { Priority } from '../../../core/models/Priority';
 import { Status } from '../../../core/models/Status';
 
 /** Lo que emite el modal. `id`, `created_by`, `is_completed` y `completed_at` los gestiona el padre. */
-export type TaskFormValue = Omit<Task, 'id' | 'is_completed' | 'completed_at'>;
+export type TaskFormValue = Omit<Task, 'id'>;
 
 type FieldName = 'name' | 'start_date' | 'end_date';
 
@@ -61,6 +61,7 @@ export class CreateTaskComponent implements OnInit, AfterViewInit {
       status: [Status.PENDING as Status],
       priority: [Priority.MEDIUM as Priority],
       created_by: [''],
+      completed_at: [undefined],
       is_important: [false],
       start_date: [''],
       end_date: [''],
@@ -142,6 +143,7 @@ export class CreateTaskComponent implements OnInit, AfterViewInit {
       priority: v.priority,
       is_important: v.is_important,
       created_by: v.created_by,
+      completed_at: v.completed_at,
       start_date: this.toTimestamp(v.start_date),
       end_date: this.toTimestamp(v.end_date, true),
     });

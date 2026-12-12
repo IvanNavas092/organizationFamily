@@ -1,7 +1,16 @@
-<app-task-table [tasks]="tasks" (create)="toggleModal()" (edit)="getTaskToEdit($event)" (remove)="removeTask($event)"></app-task-table>
-
+<app-task-table
+  [tasks]="tasks"
+  (create)="toggleModal()"
+  (edit)="getTaskToEdit($event)"
+  (remove)="removeTask($event)"
+    (toggleCompleted)="markTaskAsCompleted($event)"
+></app-task-table>
 
 <!-- Modal para crear tarea -->
 @if (isModalOpen) {
-<app-create-task [task]="selectedTask" (close)="toggleModal()" (save)="handleTaskSubmit($event)"></app-create-task>
+  <app-create-task
+    [task]="selectedTask"
+    (close)="toggleModal()"
+    (save)="handleTaskSubmit($event)"
+  ></app-create-task>
 }
