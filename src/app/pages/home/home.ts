@@ -34,6 +34,9 @@ export class Home implements OnInit {
   // abrir modal para crear tarea
   toggleModal() {
     this.isModalOpen = !this.isModalOpen;
+    if (!this.isModalOpen) {
+      this.selectedTask = null;
+    }
   }
 
   // obtener tarea para editar

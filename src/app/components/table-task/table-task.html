@@ -65,10 +65,37 @@
 
 <!-- Botones editar / eliminar -->
 <ng-template #actions let-task>
+  <!-- Ver comentario -->
+  @if (truncateText(task.desc).isMax) {
+    <button
+      type="button"
+      title="ver comentario"
+      class="rounded-full p-2.5 text-gray-500 cursor-pointer transition-colors hover:bg-green-50 hover:text-green-600 focus-visible:outline-2 focus-visible:outline-greebn-500 lg:p-2 dark:text-gray-400 dark:hover:bg-green-400/10 dark:hover:text-green-300"
+      [attr.aria-label]="'ver ' + task.name"
+      (click)="viewComment(task)"
+    >
+      <svg
+        class="w-4 h-4"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.616l-2.88 2.592C8.537 20.461 7 19.776 7 18.477V17H5a2 2 0 0 1-2-2V6Zm4 2a1 1 0 0 0 0 2h5a1 1 0 1 0 0-2H7Zm8 0a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2h-2Zm-8 3a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2H7Zm5 0a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2h-5Z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </button>
+  }
+  <!-- Editar -->
   <button
     type="button"
     title="Editar"
-    class="rounded-full p-2.5 text-gray-500 transition-colors hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-500 lg:p-2 dark:text-gray-400 dark:hover:bg-indigo-400/10 dark:hover:text-indigo-300"
+    class="rounded-full p-2.5 text-gray-500 cursor-pointer transition-colors hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-500 lg:p-2 dark:text-gray-400 dark:hover:bg-indigo-400/10 dark:hover:text-indigo-300"
     [attr.aria-label]="'Editar ' + task.name"
     (click)="editTask(task)"
   >
@@ -88,11 +115,11 @@
       />
     </svg>
   </button>
-
+  <!-- Eliminar -->
   <button
     type="button"
     title="Eliminar"
-    class="rounded-full p-2.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-red-500 lg:p-2 dark:text-gray-400 dark:hover:bg-red-400/10 dark:hover:text-red-300"
+    class="rounded-full p-2.5 text-gray-500 transition-colors cursor-pointer hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-red-500 lg:p-2 dark:text-gray-400 dark:hover:bg-red-400/10 dark:hover:text-red-300"
     [attr.aria-label]="'Eliminar ' + task.name"
     (click)="removeTask(task)"
   >
@@ -279,7 +306,7 @@
                   class="mt-0.5 line-clamp-2 break-words text-xs text-gray-500 dark:text-gray-400"
                   [class.opacity-60]="task.completed_at"
                 >
-                  {{ task.desc }}
+                  {{ truncateText(task.desc).text }}
                 </p>
               }
             </div>
@@ -463,7 +490,7 @@
                   class="mt-0.5 line-clamp-2 text-xs text-gray-500 dark:text-gray-400"
                   [class.opacity-60]="task.completed_at"
                 >
-                  {{ task.desc }}
+                  {{ truncateText(task.desc).text }}
                 </p>
               }
             </td>

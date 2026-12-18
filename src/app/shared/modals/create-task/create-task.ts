@@ -43,7 +43,7 @@ export class CreateTaskComponent implements OnInit, AfterViewInit {
   private readonly fb = inject(FormBuilder);
 
   /** `null` = crear tarea nueva; una tarea = editarla. */
-  readonly task = input<Task | null>(null);
+  task = input<Task | null>(null);
 
   /** Se emite con los datos del formulario al guardar. */
   readonly save = output<TaskFormValue>();
@@ -147,6 +147,7 @@ export class CreateTaskComponent implements OnInit, AfterViewInit {
       start_date: this.toTimestamp(v.start_date),
       end_date: this.toTimestamp(v.end_date, true),
     });
+    this.task.apply(null);
   }
 
   /** Cierra el diálogo; el evento nativo `close` emite `closed`. */

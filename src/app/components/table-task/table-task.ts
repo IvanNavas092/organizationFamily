@@ -219,4 +219,15 @@ export class TaskTableComponent {
     }
     return '';
   }
+
+  // Metodo que te devielve el texto con ... y te dice si se pasa del limite o no, para mostrar boton
+  truncateText(text:string, limit: number = 50): {text: string, isMax: boolean} {
+    const truncated =  text.length > limit ? text.substring(0, limit) + '...' : text;
+    return { text: truncated, isMax : limit > text.length ? false : true};
+  }
+
+  // Metodo para abrir el modal para ver el comentario de la task
+  viewComment(task: Task): void {
+    alert(`Comentario de la tarea "${task.name}":\n\n${task.desc || 'No hay comentario'}`);
+  }
 }
